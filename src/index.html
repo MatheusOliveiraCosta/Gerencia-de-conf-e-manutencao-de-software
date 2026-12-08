@@ -31,77 +31,9 @@ footer{border-top:1px solid #c3ccb9}footer .wrap{padding:1.4rem 0;justify-conten
 <div class="sample"><div class="sample-head"><h3>Refeições do dia</h3><span>Dados de exemplo</span></div><div class="choices" role="group" aria-label="Refeição de exemplo"></div><div id="items" aria-live="polite"></div></div></section>
 <footer><div class="wrap"><b>DietLife</b><span>Projeto acadêmico · UTFPR</span></div></footer>
 <script src="./vendor/gsap-3.13.0.min.js"></script>
+<script src="./js/lemon-cartoon.js"></script>
 <script>
-// Orthographic ray projection of a closed ellipsoid with a rotating peel texture.
-function citrusRenderer(canvas, variety) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return () => {};
-  const size = canvas.width = canvas.height = 320;
-  const frame = ctx.createImageData(size, size);
-  const textureWidth = 512, textureHeight = 256;
-  const texture = new Uint8ClampedArray(textureWidth * textureHeight * 3);
-  const base = [[165, 194, 54], [141, 178, 44], [233, 195, 51]][variety];
-  let seed = 1207 + variety;
-  function random() {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
-  for (let y = 0; y < textureHeight; y++) {
-    const lat = Math.PI * y / (textureHeight - 1);
-    for (let x = 0; x < textureWidth; x++) {
-      const lon = 2 * Math.PI * x / textureWidth;
-      const mottling = Math.sin(3 * lon + 4 * lat) * Math.cos(5 * lat - lon)
-        + 0.55 * Math.sin(7 * lon - 5 * lat) + 0.3 * Math.sin(13 * lon + 11 * lat);
-      const pore = random();
-      const grain = pore < 0.07 ? -28 : pore > 0.92 ? 15 : 4 * (pore - 0.5);
-      const offset = (y * textureWidth + x) * 3;
-      const scar = lat < 0.10 + 0.035 * Math.cos(5 * lon);
-      for (let c = 0; c < 3; c++) {
-        texture[offset + c] = scar ? [89, 100, 44][c] + grain
-          : base[c] + mottling * [13, 8, 4][c] + grain;
-      }
-    }
-  }
-  const pixels = [], longitudes = [], rows = [], light = [], highlights = [];
-  const tilt = [-0.5, 0.62, -0.32][variety];
-  const aspect = [0.91, 0.95, 0.85][variety];
-  const pitch = 0.46;
-  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
-    const u = (x + 0.5 - size / 2) / (size * 0.468);
-    const v = (size / 2 - y - 0.5) / (size * 0.468);
-    const nx = (u * Math.cos(tilt) + v * Math.sin(tilt)) / aspect;
-    const ny = v * Math.cos(tilt) - u * Math.sin(tilt);
-    const depthSquared = 1 - nx * nx - ny * ny;
-    if (depthSquared <= 0) continue;
-    const nz = Math.sqrt(depthSquared);
-    const localY = ny * Math.cos(pitch) + nz * Math.sin(pitch);
-    const localZ = nz * Math.cos(pitch) - ny * Math.sin(pitch);
-    const normalX = nx / aspect * Math.cos(tilt) - ny * Math.sin(tilt);
-    const normalY = nx / aspect * Math.sin(tilt) + ny * Math.cos(tilt);
-    const norm = Math.hypot(normalX, normalY, nz);
-    const diffuse = Math.max(0, (-0.53 * normalX + 0.64 * normalY + 0.55 * nz) / norm);
-    const spec = Math.max(0, (-0.31 * normalX + 0.37 * normalY + 0.875 * nz) / norm);
-    pixels.push((y * size + x) * 4);
-    longitudes.push(Math.floor((Math.atan2(nx, localZ) / (2 * Math.PI) + 0.5) * textureWidth));
-    rows.push(Math.floor(Math.acos(Math.min(1, Math.max(-1, localY))) / Math.PI * (textureHeight - 1)) * textureWidth);
-    light.push(0.32 + 0.75 * diffuse);
-    highlights.push(31 * Math.pow(spec, 19));
-    frame.data[(y * size + x) * 4 + 3] = Math.min(255, depthSquared * size * 110);
-  }
-  let previous = -1;
-  return angle => {
-    const phase = Math.floor(angle / 360 * textureWidth) & (textureWidth - 1);
-    if (phase === previous) return;
-    previous = phase;
-    for (let i = 0; i < pixels.length; i++) {
-      const src = (rows[i] + ((longitudes[i] + phase) & (textureWidth - 1))) * 3;
-      const dst = pixels[i];
-      for (let c = 0; c < 3; c++) frame.data[dst+c] = texture[src+c] * light[i] + highlights[i];
-    }
-    ctx.putImageData(frame, 0, 0);
-  };
-}
-const drawFruit = Array.from(document.querySelectorAll('.fruit canvas'), citrusRenderer);
+const drawFruit = Array.from(document.querySelectorAll('.fruit canvas'), lemonRenderer);
 function drawScene(angle) { drawFruit.forEach(draw => draw(angle)); }
 drawScene(0);
 const meals = {
