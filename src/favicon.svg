@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="10" fill="#19261e"/>
+  <g fill="#d8fa82" transform="rotate(-9 20 20)">
+    <defs><path id="segment" d="M20 20V4a16 16 0 0 1 9.18 2.89Z"/></defs>
+    <use href="#segment" transform="rotate(0 20 20)"/>
+    <use href="#segment" transform="rotate(45 20 20)"/>
+    <use href="#segment" transform="rotate(90 20 20)"/>
+    <use href="#segment" transform="rotate(135 20 20)"/>
+    <use href="#segment" transform="rotate(180 20 20)"/>
+    <use href="#segment" transform="rotate(225 20 20)"/>
+    <use href="#segment" transform="rotate(270 20 20)"/>
+    <use href="#segment" transform="rotate(315 20 20)"/>
+  </g>
+</svg>
