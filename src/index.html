@@ -1,17 +1,44 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f8f3"><title>DietLife | Diário alimentar</title><link rel="stylesheet" href="/css/style.css"><script type="module" src="/js/app.js"></script></head>
-<body>
-<header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✳</span>Diet<span>Life</span></a><div class="account"><span id="account-status" class="status">Modo demonstração local</span><button id="open-account" class="button secondary">Entrar</button><button id="logout" class="button secondary" hidden>Sair</button></div></div></header>
-<main class="container">
-  <section class="intro"><div><p class="eyebrow">SEU DIÁRIO ALIMENTAR</p><h1>Cuide do seu dia<span>.</span></h1><p>Registre suas refeições e acompanhe suas calorias de forma simples.</p></div><label class="date-label">Data do diário<input id="day" type="date" required></label></section>
-  <section class="summary" aria-label="Resumo diário"><div><p>Calorias consumidas</p><strong id="total">0</strong> <span>kcal</span><small>Somatório dos alimentos registrados no dia.</small></div><div class="summary-side"><p>Alimentos registrados</p><strong id="count">0</strong><small>Distribuídos em quatro turnos.</small></div><div class="decor" aria-hidden="true">✳</div></section>
-  <div class="section-heading"><div><h2>Minhas refeições</h2><p>Organize os alimentos por momento do dia.</p></div><button class="button primary" id="new-meal">+ Adicionar alimento</button></div>
-  <section id="meals" class="meal-grid" aria-label="Refeições"></section>
-  <p id="notice" role="status" class="notice"></p>
-  <footer>DietLife • Projeto acadêmico de Gerência de Configuração e Manutenção de Software</footer>
-</main>
-<dialog id="meal-dialog"><form id="meal-form"><div class="dialog-head"><h2 id="meal-title">Adicionar alimento</h2><button type="button" class="icon-button" id="close-meal" aria-label="Fechar">×</button></div><label>Refeição<select id="period" required></select></label><label>Alimento<input id="food" maxlength="100" placeholder="Ex.: arroz" required></label><label>Calorias (kcal)<input id="calories" type="number" min="0" max="10000" step="0.01" placeholder="Ex.: 130" required></label><p id="meal-error" class="error" role="alert"></p><button id="meal-submit" class="button primary full" type="submit">Salvar alimento</button></form></dialog>
-<dialog id="account-dialog"><form id="account-form"><div class="dialog-head"><h2>Acesse sua conta</h2><button type="button" class="icon-button" id="close-account" aria-label="Fechar">×</button></div><p class="muted">Autenticação ainda em desenvolvimento nesta base.</p><label>E-mail<input id="email" type="email" autocomplete="email" required></label><label>Senha<input id="password" type="password" minlength="6" autocomplete="current-password" required></label><p id="auth-message" class="error" role="alert"></p><button class="button primary full" value="signin" type="submit">Entrar</button><button class="button secondary full" value="signup" type="submit">Criar conta</button></form></dialog>
-<noscript>Ative o JavaScript para utilizar o DietLife.</noscript>
-</body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8f3">
+<title>DietLife | Início</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f7f8f2; color: #193e30; font: 1rem/1.5 Inter, system-ui, sans-serif }
+.frame { max-width: 78rem; margin: auto; padding: 0 clamp(1.25rem,5vw,4.5rem) }
+header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem }
+header { padding-block: 1.45rem; border-bottom: 1px solid #cdd6c8 }
+.brand { color: inherit; text-decoration: none; font-size: 1.55rem; font-weight: 800; letter-spacing: -.07em }
+.brand span { color: #51784c }
+.nav { color: inherit; font-weight: 650; text-underline-offset: .3rem }
+main { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem,6vw,6rem); padding-block: clamp(3rem,8vw,7rem) }
+h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(3.4rem,6.6vw,6.3rem); line-height: .98; letter-spacing: -.065em; margin: 0 }
+h1 em { color: #50774a; font-weight: inherit }
+.copy p { max-width: 28rem; color: #4d6253; margin: 1.6rem 0 2rem; font-size: 1.12rem }
+.cta { display: inline-block; color: white; background: #22543d; border-radius: 2rem; padding: .9rem 1.65rem; text-decoration: none; font-weight: 700 }
+.cta:hover { background: #173c2c }
+a:focus-visible { outline: 3px solid #966120; outline-offset: 5px }
+.art { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 1; border-radius: 48% 48% 1.8rem 1.8rem; background: radial-gradient(ellipse at 30% 22%,#eff4c5,#c8db9a 70%,#adc689); perspective: 850px }
+.scene { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-9deg) rotateX(5deg); animation: enter 2.8s ease-out both }
+.book { position: absolute; width: 60%; height: 43%; left: 19%; bottom: 14%; transform: rotateX(55deg) rotateZ(-28deg); background: linear-gradient(120deg,#52866b,#215740); border-radius: 8% 13% 13% 8%; box-shadow: 0 3px #164930,0 7px #ebe6c8,0 10px #d3ccab,0 13px #f6efd1,0 17px #1b4934,1px 28px 18px #5a723a55 }
+.book::before { content: ''; position: absolute; inset: 0 auto 0 9%; width: 2%; background: #b1c79760 }
+.book span { position: absolute; left: 19%; bottom: 13%; color: #f1efc8; font: italic clamp(1rem,3vw,2.4rem) Georgia,serif }
+.apple { position: absolute; left: 32%; top: 27%; width: 37%; height: 34%; border-radius: 46% 49% 46% 45% / 41% 43% 61% 60%; transform: translateZ(32px) rotate(-9deg); background: radial-gradient(ellipse at 27% 23%,#fff0bd 0%,#ffb498 8%,transparent 25%),radial-gradient(ellipse at 32% 35%,#ff916f,#df503b 56%,#97322e 85%,#76302c); box-shadow: inset -4px -9px 13px #99382b70; animation: settle 2.8s ease-out both }
+.apple::before { content: ''; position: absolute; left: 49%; top: -17%; height: 24%; width: 5%; background: linear-gradient(90deg,#493626,#876440); border-radius: 80%; transform: rotate(18deg) }
+.apple::after { content: ''; position: absolute; left: 51%; top: -21%; width: 34%; height: 23%; border-radius: 100% 0 100% 0; transform: rotate(-8deg); background: linear-gradient(145deg,#a5c174 43%,#6a924c 48%,#3e6e41 54%) }
+footer { border-top: 1px solid #cdd6c8; padding-block: 1.2rem; color: #506456; font-size: .9rem }
+@keyframes enter { from { transform: rotateY(17deg) rotateX(12deg) } }
+@keyframes settle { from { transform: translateY(-25%) translateZ(65px) rotate(6deg) } }
+@media(max-width: 720px) { main { grid-template-columns: 1fr; padding-block: 2.5rem; gap: 2rem } .art { width: min(100%,26rem); justify-self: center; aspect-ratio: 1.18 } header { padding-block: 1rem } }
+@media(prefers-reduced-motion: reduce) { .scene,.apple { animation: none } }
+</style>
+</head>
+<body><div class="frame">
+<header><a class="brand" href="./" aria-label="DietLife, início">Diet<span>Life</span></a><a class="nav" href="./diario.html">Meu diário</a></header>
+<main><section class="copy"><h1>Seu dia,<br><em>refeição por refeição.</em></h1><p>Registre o que você comeu e acompanhe as calorias de cada refeição no seu diário alimentar.</p><a class="cta" href="./diario.html">Abrir meu diário</a></section>
+<div class="art" aria-hidden="true"><div class="scene"><div class="book"><span>DietLife</span></div><div class="apple"></div></div></div></main>
+<footer>DietLife · Projeto acadêmico da UTFPR</footer>
+</div></body></html>
