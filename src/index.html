@@ -12,8 +12,7 @@ header{justify-content:space-between;border-bottom:1px solid #495247;padding:1.2
 nav{gap:2rem;font-size:.94rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.outline{padding:.52rem 1.05rem;border:1px solid #829078;border-radius:5rem}
 .hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;min-height:clamp(550px,42vw,670px);gap:2vw;padding-block:3.2rem}.hero h1,.demo h2{margin:0;line-height:.95;letter-spacing:-.069em;font-weight:550}.hero h1{font-size:clamp(3.7rem,6.7vw,6.35rem)}em{font-family:Georgia,serif;font-weight:400}.hero em{color:var(--acid)}.hero p{margin:1.55rem 0 1.9rem;max-width:34ch;font-size:1.12rem;color:#c4d0bf}.action{display:inline-flex;min-height:3rem;padding:.8rem 1.45rem;background:var(--acid);color:var(--ink);font-weight:700;border-radius:3rem;text-decoration:none}.action:hover{background:#e6ffa9}
 .studio{aspect-ratio:1.13;position:relative;display:grid;place-items:center;perspective:900px;isolation:isolate;background:radial-gradient(ellipse closest-side,#3c4932,transparent 99%)}.orbit{position:absolute;width:94%;height:44%;border:1px solid #607056;border-radius:50%;transform:rotate(-29deg)}.orbit::before{content:"";position:absolute;top:48%;left:-3px;background:var(--acid);width:6px;height:6px;border-radius:50%}
-.fruit{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e4d65d 59%,#ebebaa 61% 65%,#94a541 66%);transform:rotateX(var(--x)) rotateY(var(--y)) rotateZ(var(--z));box-shadow:1px 2px #98a540,2px 4px #899638,3px 6px #79872e,4px 8px #68762a,5px 10px #576928,8px 20px 20px #121d1b55;animation:arrive 1.3s ease-out both}.fruit canvas{width:100%;height:100%;display:block;border-radius:50%}.one{width:54%;left:8%;bottom:12%;--x:42deg;--y:16deg;--z:-24deg}.two{width:53%;right:3%;top:7%;--x:18deg;--y:-36deg;--z:26deg;animation-delay:.12s}.three{width:23%;left:13%;top:4%;--x:59deg;--y:-22deg;--z:18deg}
-@keyframes arrive{from{opacity:0;transform:translateY(20px) rotateX(70deg) rotateY(12deg) rotateZ(-10deg)}}
+.fruit{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e4d65d 59%,#ebebaa 61% 65%,#94a541 66%);transform:rotateX(var(--x)) rotateY(var(--y)) rotateZ(var(--z));box-shadow:1px 2px #98a540,2px 4px #899638,3px 6px #79872e,4px 8px #68762a,5px 10px #576928,8px 20px 20px #121d1b55}.fruit canvas{width:100%;height:100%;display:block;border-radius:50%}.one{width:54%;left:8%;bottom:12%;--x:42deg;--y:16deg;--z:-24deg}.two{width:53%;right:3%;top:7%;--x:18deg;--y:-36deg;--z:26deg}.three{width:23%;left:13%;top:4%;--x:59deg;--y:-22deg;--z:18deg}
 .demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:7%;align-items:start;padding-block:clamp(3rem,6vw,6rem)}.demo h2{font-size:clamp(2.6rem,4vw,4.2rem);margin:.65rem 0 1rem}.demo p{color:#4d5a4e;max-width:34ch;margin:0}.label{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750}.sample{background:#ebeee1;border:1px solid #d4d9c9;border-radius:1.45rem;padding:clamp(1.2rem,3vw,2rem)}.sample-head{justify-content:space-between;gap:1rem}.sample-head h3{margin:0;font-size:1.08rem}.sample-head span{font-size:.82rem}.choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0}.choices button{cursor:pointer;padding:.55rem .82rem;border-radius:3rem;background:transparent;border:1px solid #a7b49d;font-size:.92rem}.choices button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.row{border-top:1px solid #c4ceba;padding:.72rem 0;display:flex;justify-content:space-between;gap:1rem}.row:last-child{font-weight:750;padding-bottom:0}.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 footer{border-top:1px solid #c3ccb9}footer .wrap{padding:1.4rem 0;justify-content:space-between;gap:1rem;color:#53604f;font-size:.9rem}
 @media(max-width:760px){.hero,.demo{grid-template-columns:1fr}.hero{padding:2.8rem 0 1.2rem;gap:.8rem}.hero h1{font-size:clamp(3.1rem,10vw,5rem)}.studio{width:min(100%,26rem);justify-self:center}.demo{gap:1.7rem}.hero p{margin:1.2rem 0 1.5rem}nav{gap:.8rem}.wrap{width:90%}}
@@ -27,6 +26,7 @@ footer{border-top:1px solid #c3ccb9}footer .wrap{padding:1.4rem 0;justify-conten
 <section id="exemplo" class="demo wrap" aria-labelledby="demo-title"><div><span class="label">Por dentro do diário</span><h2 id="demo-title">O que entrou<br>no seu <em>prato?</em></h2><p>Escolha uma refeição no exemplo para ver os alimentos registrados e a soma das calorias.</p></div>
 <div class="sample"><div class="sample-head"><h3>Refeições do dia</h3><span>Dados de exemplo</span></div><div class="choices" role="group" aria-label="Refeição de exemplo"></div><div id="items" aria-live="polite"></div></div></section>
 <footer><div class="wrap"><b>DietLife</b><span>Projeto acadêmico · UTFPR</span></div></footer>
+<script src="./vendor/gsap-3.13.0.min.js"></script>
 <script>
 // Paint individual citrus vesicles in seeded clusters so the three sections differ.
 function paintCitrus(canvas, seed) {
@@ -77,4 +77,55 @@ for (const name of Object.keys(meals)) {
   button.addEventListener('click',()=>selectMeal(name)); choices.append(button);
 }
 selectMeal('Café da manhã');
+
+// Keep the diary usable even if animation support is unavailable.
+if (window.gsap) {
+  const stage = document.querySelector('.studio');
+  const fruit = Array.from(stage.querySelectorAll('.fruit'));
+  const media = gsap.matchMedia();
+
+  media.add({
+    motion: '(prefers-reduced-motion: no-preference)',
+    pointer: '(hover: hover) and (pointer: fine)'
+  }, ({ conditions }) => {
+    if (!conditions.motion) return;
+
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.hero h1, .hero p, .hero .action', {
+        y: 12, duration: 0.65, stagger: 0.08
+      })
+      .from(fruit, {
+        y: 32, rotationZ: '-=14', opacity: 0,
+        duration: 1.1, stagger: 0.09
+      }, 0);
+
+    if (!conditions.pointer) return;
+
+    const layers = fruit.map((element, index) => ({
+      depth: 6 + index * 4,
+      x: gsap.quickTo(element, 'x', { duration: 0.45, ease: 'power2.out' }),
+      turn: gsap.quickTo(element, 'rotationX', { duration: 0.45, ease: 'power2.out' }),
+      initialTilt: Number(gsap.getProperty(element, 'rotationX'))
+    }));
+    function position(horizontal, vertical) {
+      for (const layer of layers) {
+        layer.x(horizontal * layer.depth);
+        layer.turn(layer.initialTilt - vertical * layer.depth * 0.35);
+      }
+    }
+    function follow(event) {
+      if (event.pointerType === 'touch') return;
+      const bounds = stage.getBoundingClientRect();
+      position(2 * (event.clientX - bounds.left) / bounds.width - 1,
+               2 * (event.clientY - bounds.top) / bounds.height - 1);
+    }
+    function reset() { position(0, 0); }
+    stage.addEventListener('pointermove', follow);
+    stage.addEventListener('pointerleave', reset);
+    return () => {
+      stage.removeEventListener('pointermove', follow);
+      stage.removeEventListener('pointerleave', reset);
+    };
+  });
+}
 </script></body></html>
