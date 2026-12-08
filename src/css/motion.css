@@ -1,0 +1,87 @@
+/* Meal surfaces share the citrus palette of the home page. */
+:is(.sample, .meal-card, #meal-dialog) {
+  position: relative;
+  isolation: isolate;
+  background: #eff3e8;
+  box-shadow: 0 8px 24px #193e3011;
+}
+:is(.sample, .meal-card, #meal-dialog)::before,
+:is(.sample, .meal-card, #meal-dialog)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+:is(.sample, .meal-card, #meal-dialog)::before {
+  z-index: -2;
+  inset: 5% 17%;
+  background: linear-gradient(135deg, #d8fa82, #9bc8a6 48%, #51836c);
+  border-radius: 18px;
+  transform: skewX(-7deg);
+  box-shadow: 0 0 18px #9bc8a666;
+  transition: transform .42s ease, box-shadow .42s ease;
+}
+:is(.sample, .meal-card, #meal-dialog)::after {
+  z-index: -1;
+  inset: 3px;
+  border: 1px solid #ffffffb8;
+  border-radius: inherit;
+  background: linear-gradient(115deg, #f7f8f2eb, #f7f8f2bb);
+  backdrop-filter: blur(7px);
+}
+#meal-dialog { position: fixed }
+:is(.sample, .meal-card, #meal-dialog):focus-within::before {
+  transform: skewX(0) scaleX(1.18);
+  box-shadow: 0 0 22px #9bc8a691;
+}
+
+/* The liquid layer sits behind the label and inside each control. */
+:is(button, a.action, a.outline) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-radius .38s ease, transform .38s cubic-bezier(.2,.75,.25,1.15), background-color .25s;
+}
+:is(button, a.action, a.outline)::before {
+  content: "";
+  position: absolute;
+  inset: -110% -35%;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(from 50deg, #9bc8a6, #d8fa82, #51836c, #9bc8a6);
+  opacity: 0;
+  transform: scale(.08) rotate(-65deg);
+  transition: transform .52s ease, opacity .3s ease;
+}
+:is(button:not(:disabled), a.action, a.outline):focus-visible::before {
+  opacity: .23;
+  transform: scale(1) rotate(10deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.sample, .meal-card, #meal-dialog):hover::before {
+    transform: skewX(0) scaleX(1.18);
+    box-shadow: 0 0 22px #9bc8a691;
+  }
+  :is(button:not(:disabled), a.action, a.outline):hover {
+    border-radius: .65rem;
+    transform: translateY(-1px) rotate(-1.5deg);
+  }
+  :is(button:not(:disabled), a.action, a.outline):hover::before {
+    opacity: .23;
+    transform: scale(1) rotate(10deg);
+  }
+}
+@view-transition { navigation: auto }
+@keyframes diet-arrive { from { opacity: 0; transform: translateY(7px) } }
+@keyframes diet-depart { to { opacity: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  ::view-transition-old(root) { animation: diet-depart .12s ease-out both }
+  ::view-transition-new(root) { animation: diet-arrive .26s ease-out both }
+  dialog[open], #items > .row { animation: diet-arrive .23s ease-out both }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a.action, a.outline),
+  :is(button, a.action, a.outline, .sample, .meal-card, #meal-dialog)::before { transition: none }
+  :is(button:not(:disabled), a.action, a.outline):hover { transform: none }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+}
