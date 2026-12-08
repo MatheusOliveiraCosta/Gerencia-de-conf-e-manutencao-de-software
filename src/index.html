@@ -1,44 +1,80 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f8f3">
-<title>DietLife | Início</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#19261e"><title>DietLife — Diário alimentar</title>
 <style>
-* { box-sizing: border-box }
-body { margin: 0; background: #f7f8f2; color: #193e30; font: 1rem/1.5 Inter, system-ui, sans-serif }
-.frame { max-width: 78rem; margin: auto; padding: 0 clamp(1.25rem,5vw,4.5rem) }
-header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem }
-header { padding-block: 1.45rem; border-bottom: 1px solid #cdd6c8 }
-.brand { color: inherit; text-decoration: none; font-size: 1.55rem; font-weight: 800; letter-spacing: -.07em }
-.brand span { color: #51784c }
-.nav { color: inherit; font-weight: 650; text-underline-offset: .3rem }
-main { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem,6vw,6rem); padding-block: clamp(3rem,8vw,7rem) }
-h1 { font-family: Georgia, serif; font-weight: 500; font-size: clamp(3.4rem,6.6vw,6.3rem); line-height: .98; letter-spacing: -.065em; margin: 0 }
-h1 em { color: #50774a; font-weight: inherit }
-.copy p { max-width: 28rem; color: #4d6253; margin: 1.6rem 0 2rem; font-size: 1.12rem }
-.cta { display: inline-block; color: white; background: #22543d; border-radius: 2rem; padding: .9rem 1.65rem; text-decoration: none; font-weight: 700 }
-.cta:hover { background: #173c2c }
-a:focus-visible { outline: 3px solid #966120; outline-offset: 5px }
-.art { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 1; border-radius: 48% 48% 1.8rem 1.8rem; background: radial-gradient(ellipse at 30% 22%,#eff4c5,#c8db9a 70%,#adc689); perspective: 850px }
-.scene { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(-9deg) rotateX(5deg); animation: enter 2.8s ease-out both }
-.book { position: absolute; width: 60%; height: 43%; left: 19%; bottom: 14%; transform: rotateX(55deg) rotateZ(-28deg); background: linear-gradient(120deg,#52866b,#215740); border-radius: 8% 13% 13% 8%; box-shadow: 0 3px #164930,0 7px #ebe6c8,0 10px #d3ccab,0 13px #f6efd1,0 17px #1b4934,1px 28px 18px #5a723a55 }
-.book::before { content: ''; position: absolute; inset: 0 auto 0 9%; width: 2%; background: #b1c79760 }
-.book span { position: absolute; left: 19%; bottom: 13%; color: #f1efc8; font: italic clamp(1rem,3vw,2.4rem) Georgia,serif }
-.apple { position: absolute; left: 32%; top: 27%; width: 37%; height: 34%; border-radius: 46% 49% 46% 45% / 41% 43% 61% 60%; transform: translateZ(32px) rotate(-9deg); background: radial-gradient(ellipse at 27% 23%,#fff0bd 0%,#ffb498 8%,transparent 25%),radial-gradient(ellipse at 32% 35%,#ff916f,#df503b 56%,#97322e 85%,#76302c); box-shadow: inset -4px -9px 13px #99382b70; animation: settle 2.8s ease-out both }
-.apple::before { content: ''; position: absolute; left: 49%; top: -17%; height: 24%; width: 5%; background: linear-gradient(90deg,#493626,#876440); border-radius: 80%; transform: rotate(18deg) }
-.apple::after { content: ''; position: absolute; left: 51%; top: -21%; width: 34%; height: 23%; border-radius: 100% 0 100% 0; transform: rotate(-8deg); background: linear-gradient(145deg,#a5c174 43%,#6a924c 48%,#3e6e41 54%) }
-footer { border-top: 1px solid #cdd6c8; padding-block: 1.2rem; color: #506456; font-size: .9rem }
-@keyframes enter { from { transform: rotateY(17deg) rotateX(12deg) } }
-@keyframes settle { from { transform: translateY(-25%) translateZ(65px) rotate(6deg) } }
-@media(max-width: 720px) { main { grid-template-columns: 1fr; padding-block: 2.5rem; gap: 2rem } .art { width: min(100%,26rem); justify-self: center; aspect-ratio: 1.18 } header { padding-block: 1rem } }
-@media(prefers-reduced-motion: reduce) { .scene,.apple { animation: none } }
+:root{--ink:#19261e;--cream:#f7f6ed;--acid:#d8fa82;--line:#bac4ae;color-scheme:light;font:100%/1.55 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #ef8950;outline-offset:5px}
+.wrap{width:min(1230px,90%);margin-inline:auto}.dark{background:var(--ink);color:var(--cream)}
+header,nav,.brand,.action,footer .wrap,.sample-head{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid #495247;padding:1.25rem 0}.brand{gap:.5rem;text-decoration:none;font-weight:750;letter-spacing:-.07em;font-size:1.65rem}.symbol{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:repeating-conic-gradient(from 7deg,var(--acid) 0 35deg,transparent 36deg 45deg);transform:rotate(-16deg)}
+nav{gap:2rem;font-size:.94rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.outline{padding:.52rem 1.05rem;border:1px solid #829078;border-radius:5rem}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;min-height:clamp(550px,42vw,670px);gap:2vw;padding-block:3.2rem}.hero h1,.demo h2{margin:0;line-height:.95;letter-spacing:-.069em;font-weight:550}.hero h1{font-size:clamp(3.7rem,6.7vw,6.35rem)}em{font-family:Georgia,serif;font-weight:400}.hero em{color:var(--acid)}.hero p{margin:1.55rem 0 1.9rem;max-width:34ch;font-size:1.12rem;color:#c4d0bf}.action{display:inline-flex;min-height:3rem;padding:.8rem 1.45rem;background:var(--acid);color:var(--ink);font-weight:700;border-radius:3rem;text-decoration:none}.action:hover{background:#e6ffa9}
+.studio{aspect-ratio:1.13;position:relative;display:grid;place-items:center;perspective:900px;isolation:isolate;background:radial-gradient(ellipse closest-side,#3c4932,transparent 99%)}.orbit{position:absolute;width:94%;height:44%;border:1px solid #607056;border-radius:50%;transform:rotate(-29deg)}.orbit::before{content:"";position:absolute;top:48%;left:-3px;background:var(--acid);width:6px;height:6px;border-radius:50%}
+.fruit{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e4d65d 59%,#ebebaa 61% 65%,#94a541 66%);transform:rotateX(var(--x)) rotateY(var(--y)) rotateZ(var(--z));box-shadow:1px 2px #98a540,2px 4px #899638,3px 6px #79872e,4px 8px #68762a,5px 10px #576928,8px 20px 20px #121d1b55;animation:arrive 1.3s ease-out both}.fruit canvas{width:100%;height:100%;display:block;border-radius:50%}.one{width:54%;left:8%;bottom:12%;--x:42deg;--y:16deg;--z:-24deg}.two{width:53%;right:3%;top:7%;--x:18deg;--y:-36deg;--z:26deg;animation-delay:.12s}.three{width:23%;left:13%;top:4%;--x:59deg;--y:-22deg;--z:18deg}
+@keyframes arrive{from{opacity:0;transform:translateY(20px) rotateX(70deg) rotateY(12deg) rotateZ(-10deg)}}
+.demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:7%;align-items:start;padding-block:clamp(3rem,6vw,6rem)}.demo h2{font-size:clamp(2.6rem,4vw,4.2rem);margin:.65rem 0 1rem}.demo p{color:#4d5a4e;max-width:34ch;margin:0}.label{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750}.sample{background:#ebeee1;border:1px solid #d4d9c9;border-radius:1.45rem;padding:clamp(1.2rem,3vw,2rem)}.sample-head{justify-content:space-between;gap:1rem}.sample-head h3{margin:0;font-size:1.08rem}.sample-head span{font-size:.82rem}.choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0}.choices button{cursor:pointer;padding:.55rem .82rem;border-radius:3rem;background:transparent;border:1px solid #a7b49d;font-size:.92rem}.choices button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.row{border-top:1px solid #c4ceba;padding:.72rem 0;display:flex;justify-content:space-between;gap:1rem}.row:last-child{font-weight:750;padding-bottom:0}.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid #c3ccb9}footer .wrap{padding:1.4rem 0;justify-content:space-between;gap:1rem;color:#53604f;font-size:.9rem}
+@media(max-width:760px){.hero,.demo{grid-template-columns:1fr}.hero{padding:2.8rem 0 1.2rem;gap:.8rem}.hero h1{font-size:clamp(3.1rem,10vw,5rem)}.studio{width:min(100%,26rem);justify-self:center}.demo{gap:1.7rem}.hero p{margin:1.2rem 0 1.5rem}nav{gap:.8rem}.wrap{width:90%}}
+@media(max-width:420px){nav a:first-child{display:none}.outline{padding:.45rem .85rem}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
-<body><div class="frame">
-<header><a class="brand" href="./" aria-label="DietLife, início">Diet<span>Life</span></a><a class="nav" href="./diario.html">Meu diário</a></header>
-<main><section class="copy"><h1>Seu dia,<br><em>refeição por refeição.</em></h1><p>Registre o que você comeu e acompanhe as calorias de cada refeição no seu diário alimentar.</p><a class="cta" href="./diario.html">Abrir meu diário</a></section>
-<div class="art" aria-hidden="true"><div class="scene"><div class="book"><span>DietLife</span></div><div class="apple"></div></div></div></main>
-<footer>DietLife · Projeto acadêmico da UTFPR</footer>
-</div></body></html>
+</head><body>
+<div class="dark"><header class="wrap"><a class="brand" href="./" aria-label="DietLife, início"><span class="symbol" aria-hidden="true"></span>DietLife</a><nav aria-label="Principal"><a href="#exemplo">Como funciona</a><a class="outline" href="./diario.html">Meu diário</a></nav></header>
+<main class="hero wrap"><div><h1>Seu dia,<br><em>refeição por<br>refeição.</em></h1><p>Registre seus alimentos e veja como cada refeição compõe o total de calorias do dia.</p><a class="action" href="./diario.html">Abrir meu diário</a></div>
+<div class="studio" aria-hidden="true"><i class="orbit"></i><div class="fruit three"><canvas></canvas></div><div class="fruit one"><canvas></canvas></div><div class="fruit two"><canvas></canvas></div></div></main></div>
+<section id="exemplo" class="demo wrap" aria-labelledby="demo-title"><div><span class="label">Por dentro do diário</span><h2 id="demo-title">O que entrou<br>no seu <em>prato?</em></h2><p>Escolha uma refeição no exemplo para ver os alimentos registrados e a soma das calorias.</p></div>
+<div class="sample"><div class="sample-head"><h3>Refeições do dia</h3><span>Dados de exemplo</span></div><div class="choices" role="group" aria-label="Refeição de exemplo"></div><div id="items" aria-live="polite"></div></div></section>
+<footer><div class="wrap"><b>DietLife</b><span>Projeto acadêmico · UTFPR</span></div></footer>
+<script>
+// Paint individual citrus vesicles in seeded clusters so the three sections differ.
+function paintCitrus(canvas, seed) {
+  const size = 520, center = size / 2;
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  function random() { seed = (Math.imul(seed,1664525)+1013904223) >>> 0; return seed / 4294967296; }
+  function disc(radius, color) {
+    ctx.beginPath(); ctx.arc(0,0,radius,0,Math.PI*2); ctx.fillStyle=color; ctx.fill();
+  }
+  ctx.translate(center,center);
+  disc(258,'#859532'); disc(251,'#dfe591'); disc(237,'#f7efb3');
+  const count = 10, arc = 2*Math.PI/count;
+  for(let j=0; j<count; j++) {
+    ctx.save(); ctx.rotate(j*arc + .19);
+    ctx.beginPath(); ctx.moveTo(13,3); ctx.arc(0,0,230,.017,arc-.014); ctx.closePath();
+    ctx.fillStyle='hsl('+(63+random()*6)+' 61% '+(52+random()*8)+'%)'; ctx.fill(); ctx.clip();
+    for(let k=0; k<1400; k++) {
+      const angle=random()*arc, radius=Math.sqrt(random())*234;
+      ctx.beginPath(); ctx.ellipse(radius*Math.cos(angle),radius*Math.sin(angle),2+random()*8,1+random()*2.4,angle+(random()-.5)*.9,0,Math.PI*2);
+      ctx.fillStyle='hsla('+(58+random()*17)+' 80% '+(34+random()*61)+'% / .61)'; ctx.fill();
+    }
+    ctx.restore();
+  }
+  disc(10,'#f3edaa');
+}
+document.querySelectorAll('.fruit canvas').forEach((canvas,index)=>paintCitrus(canvas,1401+index));
+const meals = {
+  'Café da manhã': [['Iogurte natural',95],['Banana',89]],
+  'Almoço': [['Arroz integral',124],['Feijão',76],['Omelete',154]],
+  'Lanche': [['Maçã',72],['Castanhas',98]],
+  'Jantar': [['Sopa de legumes',148],['Torrada',58]]
+};
+const choices=document.querySelector('.choices'), items=document.querySelector('#items');
+function selectMeal(name) {
+  for (const button of choices.children) button.setAttribute('aria-pressed', String(button.textContent===name));
+  const foods=meals[name], total=foods.reduce((sum,food)=>sum+food[1],0);
+  const rows=[...foods,['Total da refeição',total]].map(([food,kcal])=>{
+    const row=document.createElement('div'); row.className='row';
+    for (const value of [food,kcal+' kcal']) { const cell=document.createElement('span'); cell.textContent=value; row.append(cell); }
+    return row;
+  });
+  items.replaceChildren(...rows);
+}
+for (const name of Object.keys(meals)) {
+  const button=document.createElement('button'); button.type='button'; button.textContent=name;
+  button.addEventListener('click',()=>selectMeal(name)); choices.append(button);
+}
+selectMeal('Café da manhã');
+</script></body></html>
