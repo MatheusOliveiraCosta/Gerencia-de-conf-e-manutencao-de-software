@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#19261e"><title>DietLife — Diário alimentar</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <style>
 :root{--ink:#19261e;--cream:#f7f6ed;--acid:#d8fa82;--line:#bac4ae;color-scheme:light;font:100%/1.55 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream)}
 *{box-sizing:border-box}body{margin:0}a{color:inherit}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #ef8950;outline-offset:5px}
@@ -18,11 +19,15 @@ footer{border-top:1px solid #c3ccb9}footer .wrap{padding:1.4rem 0;justify-conten
 @media(max-width:760px){.hero,.demo{grid-template-columns:1fr}.hero{padding:2.8rem 0 1.2rem;gap:.8rem}.hero h1{font-size:clamp(3.1rem,10vw,5rem)}.studio{width:min(100%,26rem);justify-self:center}.demo{gap:1.7rem}.hero p{margin:1.2rem 0 1.5rem}nav{gap:.8rem}.wrap{width:90%}}
 @media(max-width:420px){nav a:first-child{display:none}.outline{padding:.45rem .85rem}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;scroll-behavior:auto!important}}
+.visual {position:relative;min-width:0}
+.spin-control {display:block;margin:.4rem 0 0 auto;border:1px solid #829078;border-radius:2rem;background:transparent;color:var(--cream);padding:.45rem 1rem;cursor:pointer}
+.spin-control[hidden] {display:none}
+@media(max-width:760px){.visual{width:min(100%,26rem);justify-self:center}}
 </style>
 </head><body>
 <div class="dark"><header class="wrap"><a class="brand" href="./" aria-label="DietLife, início"><span class="symbol" aria-hidden="true"></span>DietLife</a><nav aria-label="Principal"><a href="#exemplo">Como funciona</a><a class="outline" href="./diario.html">Meu diário</a></nav></header>
 <main class="hero wrap"><div><h1>Seu dia,<br><em>refeição por<br>refeição.</em></h1><p>Registre seus alimentos e veja como cada refeição compõe o total de calorias do dia.</p><a class="action" href="./diario.html">Abrir meu diário</a></div>
-<div class="studio" aria-hidden="true"><i class="orbit"></i><div class="fruit three"><canvas></canvas></div><div class="fruit one"><canvas></canvas></div><div class="fruit two"><canvas></canvas></div></div></main></div>
+<div class="visual"><div class="studio" aria-hidden="true"><i class="orbit"></i><div class="fruit three"><canvas></canvas></div><div class="fruit one"><canvas></canvas></div><div class="fruit two"><canvas></canvas></div></div><button class="spin-control" type="button" hidden>Pausar rotação</button></div></main></div>
 <section id="exemplo" class="demo wrap" aria-labelledby="demo-title"><div><span class="label">Por dentro do diário</span><h2 id="demo-title">O que entrou<br>no seu <em>prato?</em></h2><p>Escolha uma refeição no exemplo para ver os alimentos registrados e a soma das calorias.</p></div>
 <div class="sample"><div class="sample-head"><h3>Refeições do dia</h3><span>Dados de exemplo</span></div><div class="choices" role="group" aria-label="Refeição de exemplo"></div><div id="items" aria-live="polite"></div></div></section>
 <footer><div class="wrap"><b>DietLife</b><span>Projeto acadêmico · UTFPR</span></div></footer>
@@ -83,6 +88,29 @@ if (window.gsap) {
   const stage = document.querySelector('.studio');
   const fruit = Array.from(stage.querySelectorAll('.fruit'));
   const media = gsap.matchMedia();
+
+  const control = document.querySelector('.spin-control');
+  let pausedByUser = false;
+
+  media.add('(prefers-reduced-motion: no-preference)', () => {
+    const spin = gsap.timeline({ repeat: -1, paused: pausedByUser });
+    spin.to(fruit, { rotationY: '+=360', duration: 16, ease: 'none' }, 0);
+    function updateControl() {
+      control.textContent = pausedByUser ? 'Retomar rotação' : 'Pausar rotação';
+    }
+    function toggleSpin() {
+      pausedByUser = !pausedByUser;
+      spin.paused(pausedByUser);
+      updateControl();
+    }
+    control.hidden = false;
+    updateControl();
+    control.addEventListener('click', toggleSpin);
+    return () => {
+      control.hidden = true;
+      control.removeEventListener('click', toggleSpin);
+    };
+  });
 
   media.add({
     motion: '(prefers-reduced-motion: no-preference)',
