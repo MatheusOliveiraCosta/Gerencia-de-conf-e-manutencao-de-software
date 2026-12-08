@@ -13,53 +13,96 @@ header{justify-content:space-between;border-bottom:1px solid #495247;padding:1.2
 nav{gap:2rem;font-size:.94rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.outline{padding:.52rem 1.05rem;border:1px solid #829078;border-radius:5rem}
 .hero{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;min-height:clamp(550px,42vw,670px);gap:2vw;padding-block:3.2rem}.hero h1,.demo h2{margin:0;line-height:.95;letter-spacing:-.069em;font-weight:550}.hero h1{font-size:clamp(3.7rem,6.7vw,6.35rem)}em{font-family:Georgia,serif;font-weight:400}.hero em{color:var(--acid)}.hero p{margin:1.55rem 0 1.9rem;max-width:34ch;font-size:1.12rem;color:#c4d0bf}.action{display:inline-flex;min-height:3rem;padding:.8rem 1.45rem;background:var(--acid);color:var(--ink);font-weight:700;border-radius:3rem;text-decoration:none}.action:hover{background:#e6ffa9}
 .studio{aspect-ratio:1.13;position:relative;display:grid;place-items:center;perspective:900px;isolation:isolate;background:radial-gradient(ellipse closest-side,#3c4932,transparent 99%)}.orbit{position:absolute;width:94%;height:44%;border:1px solid #607056;border-radius:50%;transform:rotate(-29deg)}.orbit::before{content:"";position:absolute;top:48%;left:-3px;background:var(--acid);width:6px;height:6px;border-radius:50%}
-.fruit{position:absolute;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e4d65d 59%,#ebebaa 61% 65%,#94a541 66%);transform:rotateX(var(--x)) rotateY(var(--y)) rotateZ(var(--z));box-shadow:1px 2px #98a540,2px 4px #899638,3px 6px #79872e,4px 8px #68762a,5px 10px #576928,8px 20px 20px #121d1b55}.fruit canvas{width:100%;height:100%;display:block;border-radius:50%}.one{width:54%;left:8%;bottom:12%;--x:42deg;--y:16deg;--z:-24deg}.two{width:53%;right:3%;top:7%;--x:18deg;--y:-36deg;--z:26deg}.three{width:23%;left:13%;top:4%;--x:59deg;--y:-22deg;--z:18deg}
+.fruit{position:absolute;aspect-ratio:1;filter:drop-shadow(5px 14px 10px #10191055)}.fruit canvas{width:100%;height:100%;display:block}.one{width:56%;left:5%;bottom:5%}.two{width:52%;right:1%;top:8%}.three{width:25%;left:14%;top:0}
 .demo{display:grid;grid-template-columns:.85fr 1.15fr;gap:7%;align-items:start;padding-block:clamp(3rem,6vw,6rem)}.demo h2{font-size:clamp(2.6rem,4vw,4.2rem);margin:.65rem 0 1rem}.demo p{color:#4d5a4e;max-width:34ch;margin:0}.label{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750}.sample{background:#ebeee1;border:1px solid #d4d9c9;border-radius:1.45rem;padding:clamp(1.2rem,3vw,2rem)}.sample-head{justify-content:space-between;gap:1rem}.sample-head h3{margin:0;font-size:1.08rem}.sample-head span{font-size:.82rem}.choices{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0}.choices button{cursor:pointer;padding:.55rem .82rem;border-radius:3rem;background:transparent;border:1px solid #a7b49d;font-size:.92rem}.choices button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.row{border-top:1px solid #c4ceba;padding:.72rem 0;display:flex;justify-content:space-between;gap:1rem}.row:last-child{font-weight:750;padding-bottom:0}.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 footer{border-top:1px solid #c3ccb9}footer .wrap{padding:1.4rem 0;justify-content:space-between;gap:1rem;color:#53604f;font-size:.9rem}
 @media(max-width:760px){.hero,.demo{grid-template-columns:1fr}.hero{padding:2.8rem 0 1.2rem;gap:.8rem}.hero h1{font-size:clamp(3.1rem,10vw,5rem)}.studio{width:min(100%,26rem);justify-self:center}.demo{gap:1.7rem}.hero p{margin:1.2rem 0 1.5rem}nav{gap:.8rem}.wrap{width:90%}}
 @media(max-width:420px){nav a:first-child{display:none}.outline{padding:.45rem .85rem}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;scroll-behavior:auto!important}}
 .visual {position:relative;min-width:0}
-.spin-control {display:block;margin:.4rem 0 0 auto;border:1px solid #829078;border-radius:2rem;background:transparent;color:var(--cream);padding:.45rem 1rem;cursor:pointer}
-.spin-control[hidden] {display:none}
 @media(max-width:760px){.visual{width:min(100%,26rem);justify-self:center}}
 </style>
 </head><body>
 <div class="dark"><header class="wrap"><a class="brand" href="./" aria-label="DietLife, início"><span class="symbol" aria-hidden="true"></span>DietLife</a><nav aria-label="Principal"><a href="#exemplo">Como funciona</a><a class="outline" href="./diario.html">Meu diário</a></nav></header>
 <main class="hero wrap"><div><h1>Seu dia,<br><em>refeição por<br>refeição.</em></h1><p>Registre seus alimentos e veja como cada refeição compõe o total de calorias do dia.</p><a class="action" href="./diario.html">Abrir meu diário</a></div>
-<div class="visual"><div class="studio" aria-hidden="true"><i class="orbit"></i><div class="fruit three"><canvas></canvas></div><div class="fruit one"><canvas></canvas></div><div class="fruit two"><canvas></canvas></div></div><button class="spin-control" type="button" hidden>Pausar rotação</button></div></main></div>
+<div class="visual"><div class="studio" aria-hidden="true"><i class="orbit"></i><div class="fruit three"><canvas></canvas></div><div class="fruit one"><canvas></canvas></div><div class="fruit two"><canvas></canvas></div></div></div></main></div>
 <section id="exemplo" class="demo wrap" aria-labelledby="demo-title"><div><span class="label">Por dentro do diário</span><h2 id="demo-title">O que entrou<br>no seu <em>prato?</em></h2><p>Escolha uma refeição no exemplo para ver os alimentos registrados e a soma das calorias.</p></div>
 <div class="sample"><div class="sample-head"><h3>Refeições do dia</h3><span>Dados de exemplo</span></div><div class="choices" role="group" aria-label="Refeição de exemplo"></div><div id="items" aria-live="polite"></div></div></section>
 <footer><div class="wrap"><b>DietLife</b><span>Projeto acadêmico · UTFPR</span></div></footer>
 <script src="./vendor/gsap-3.13.0.min.js"></script>
 <script>
-// Paint individual citrus vesicles in seeded clusters so the three sections differ.
-function paintCitrus(canvas, seed) {
-  const size = 520, center = size / 2;
-  canvas.width = canvas.height = size;
+// Orthographic ray projection of a closed ellipsoid with a rotating peel texture.
+function citrusRenderer(canvas, variety) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  function random() { seed = (Math.imul(seed,1664525)+1013904223) >>> 0; return seed / 4294967296; }
-  function disc(radius, color) {
-    ctx.beginPath(); ctx.arc(0,0,radius,0,Math.PI*2); ctx.fillStyle=color; ctx.fill();
+  if (!ctx) return () => {};
+  const size = canvas.width = canvas.height = 320;
+  const frame = ctx.createImageData(size, size);
+  const textureWidth = 512, textureHeight = 256;
+  const texture = new Uint8ClampedArray(textureWidth * textureHeight * 3);
+  const base = [[165, 194, 54], [141, 178, 44], [233, 195, 51]][variety];
+  let seed = 1207 + variety;
+  function random() {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
   }
-  ctx.translate(center,center);
-  disc(258,'#859532'); disc(251,'#dfe591'); disc(237,'#f7efb3');
-  const count = 10, arc = 2*Math.PI/count;
-  for(let j=0; j<count; j++) {
-    ctx.save(); ctx.rotate(j*arc + .19);
-    ctx.beginPath(); ctx.moveTo(13,3); ctx.arc(0,0,230,.017,arc-.014); ctx.closePath();
-    ctx.fillStyle='hsl('+(63+random()*6)+' 61% '+(52+random()*8)+'%)'; ctx.fill(); ctx.clip();
-    for(let k=0; k<1400; k++) {
-      const angle=random()*arc, radius=Math.sqrt(random())*234;
-      ctx.beginPath(); ctx.ellipse(radius*Math.cos(angle),radius*Math.sin(angle),2+random()*8,1+random()*2.4,angle+(random()-.5)*.9,0,Math.PI*2);
-      ctx.fillStyle='hsla('+(58+random()*17)+' 80% '+(34+random()*61)+'% / .61)'; ctx.fill();
+  for (let y = 0; y < textureHeight; y++) {
+    const lat = Math.PI * y / (textureHeight - 1);
+    for (let x = 0; x < textureWidth; x++) {
+      const lon = 2 * Math.PI * x / textureWidth;
+      const mottling = Math.sin(3 * lon + 4 * lat) * Math.cos(5 * lat - lon)
+        + 0.55 * Math.sin(7 * lon - 5 * lat) + 0.3 * Math.sin(13 * lon + 11 * lat);
+      const pore = random();
+      const grain = pore < 0.07 ? -28 : pore > 0.92 ? 15 : 4 * (pore - 0.5);
+      const offset = (y * textureWidth + x) * 3;
+      const scar = lat < 0.10 + 0.035 * Math.cos(5 * lon);
+      for (let c = 0; c < 3; c++) {
+        texture[offset + c] = scar ? [89, 100, 44][c] + grain
+          : base[c] + mottling * [13, 8, 4][c] + grain;
+      }
     }
-    ctx.restore();
   }
-  disc(10,'#f3edaa');
+  const pixels = [], longitudes = [], rows = [], light = [], highlights = [];
+  const tilt = [-0.5, 0.62, -0.32][variety];
+  const aspect = [0.91, 0.95, 0.85][variety];
+  const pitch = 0.46;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = (x + 0.5 - size / 2) / (size * 0.468);
+    const v = (size / 2 - y - 0.5) / (size * 0.468);
+    const nx = (u * Math.cos(tilt) + v * Math.sin(tilt)) / aspect;
+    const ny = v * Math.cos(tilt) - u * Math.sin(tilt);
+    const depthSquared = 1 - nx * nx - ny * ny;
+    if (depthSquared <= 0) continue;
+    const nz = Math.sqrt(depthSquared);
+    const localY = ny * Math.cos(pitch) + nz * Math.sin(pitch);
+    const localZ = nz * Math.cos(pitch) - ny * Math.sin(pitch);
+    const normalX = nx / aspect * Math.cos(tilt) - ny * Math.sin(tilt);
+    const normalY = nx / aspect * Math.sin(tilt) + ny * Math.cos(tilt);
+    const norm = Math.hypot(normalX, normalY, nz);
+    const diffuse = Math.max(0, (-0.53 * normalX + 0.64 * normalY + 0.55 * nz) / norm);
+    const spec = Math.max(0, (-0.31 * normalX + 0.37 * normalY + 0.875 * nz) / norm);
+    pixels.push((y * size + x) * 4);
+    longitudes.push(Math.floor((Math.atan2(nx, localZ) / (2 * Math.PI) + 0.5) * textureWidth));
+    rows.push(Math.floor(Math.acos(Math.min(1, Math.max(-1, localY))) / Math.PI * (textureHeight - 1)) * textureWidth);
+    light.push(0.32 + 0.75 * diffuse);
+    highlights.push(31 * Math.pow(spec, 19));
+    frame.data[(y * size + x) * 4 + 3] = Math.min(255, depthSquared * size * 110);
+  }
+  let previous = -1;
+  return angle => {
+    const phase = Math.floor(angle / 360 * textureWidth) & (textureWidth - 1);
+    if (phase === previous) return;
+    previous = phase;
+    for (let i = 0; i < pixels.length; i++) {
+      const src = (rows[i] + ((longitudes[i] + phase) & (textureWidth - 1))) * 3;
+      const dst = pixels[i];
+      for (let c = 0; c < 3; c++) frame.data[dst+c] = texture[src+c] * light[i] + highlights[i];
+    }
+    ctx.putImageData(frame, 0, 0);
+  };
 }
-document.querySelectorAll('.fruit canvas').forEach((canvas,index)=>paintCitrus(canvas,1401+index));
+const drawFruit = Array.from(document.querySelectorAll('.fruit canvas'), citrusRenderer);
+function drawScene(angle) { drawFruit.forEach(draw => draw(angle)); }
+drawScene(0);
 const meals = {
   'Café da manhã': [['Iogurte natural',95],['Banana',89]],
   'Almoço': [['Arroz integral',124],['Feijão',76],['Omelete',154]],
@@ -89,27 +132,13 @@ if (window.gsap) {
   const fruit = Array.from(stage.querySelectorAll('.fruit'));
   const media = gsap.matchMedia();
 
-  const control = document.querySelector('.spin-control');
-  let pausedByUser = false;
-
   media.add('(prefers-reduced-motion: no-preference)', () => {
-    const spin = gsap.timeline({ repeat: -1, paused: pausedByUser });
-    spin.to(fruit, { rotationY: '+=360', duration: 16, ease: 'none' }, 0);
-    function updateControl() {
-      control.textContent = pausedByUser ? 'Retomar rotação' : 'Pausar rotação';
-    }
-    function toggleSpin() {
-      pausedByUser = !pausedByUser;
-      spin.paused(pausedByUser);
-      updateControl();
-    }
-    control.hidden = false;
-    updateControl();
-    control.addEventListener('click', toggleSpin);
-    return () => {
-      control.hidden = true;
-      control.removeEventListener('click', toggleSpin);
-    };
+    const spin = { angle: 0 };
+    gsap.to(spin, {
+      angle: 360, duration: 16, repeat: -1, ease: 'none',
+      onUpdate: () => drawScene(spin.angle)
+    });
+    return () => drawScene(0);
   });
 
   media.add({
