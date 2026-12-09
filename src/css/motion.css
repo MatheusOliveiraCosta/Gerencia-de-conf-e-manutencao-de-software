@@ -1,0 +1,131 @@
+/* A citrus arc frames the header while the food list stays on a solid surface. */
+:is(.meal-card, .sample, #meal-dialog) {
+  --arc: #d8fa82;
+  position: relative;
+  isolation: isolate;
+  background: #fafbf5;
+  border: 1px solid #cbd5c5;
+  box-shadow: 0 3px 10px #193e300d;
+  transition: border-color .25s, box-shadow .25s;
+}
+#meal-dialog { position: fixed }
+.meal-card:nth-child(even) { --arc: #9bc8a6 }
+:is(.meal-card, .sample, #meal-dialog)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 100% 0, transparent 2rem, var(--arc) 2.05rem 2.42rem, transparent 2.47rem 3.15rem, #dfe9d1 3.2rem 3.32rem, transparent 3.37rem) top right / 6rem 6rem no-repeat,
+    linear-gradient(90deg, #357159, var(--arc)) top left / 28% 4px no-repeat;
+  transition: background-size .42s cubic-bezier(.22,.8,.25,1);
+}
+:is(.meal-card, .sample, #meal-dialog):focus-within {
+  border-color: #7c9d80;
+  box-shadow: 0 8px 24px #193e301a;
+}
+:is(.meal-card, .sample, #meal-dialog):focus-within::before {
+  background-size: 6rem 6rem, 100% 4px;
+}
+.meal-total, .sample .row:last-child {
+  background: #eaf1df;
+  color: #214b35;
+  border-radius: .65rem;
+}
+.meal-total { padding: .25em .65em; white-space: nowrap }
+.sample .row:last-child { margin-top: .4rem; padding: .65rem .85rem; border: 0 }
+@media (hover: hover) and (pointer: fine) {
+  :is(.meal-card, .sample, #meal-dialog):hover {
+    border-color: #7c9d80;
+    box-shadow: 0 8px 24px #193e301a;
+  }
+  :is(.meal-card, .sample, #meal-dialog):hover::before {
+    background-size: 6rem 6rem, 100% 4px;
+  }
+}
+
+/* The liquid layer sits behind the label and inside each control. */
+:is(button, a.action, a.outline) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: border-radius .38s ease, transform .38s cubic-bezier(.2,.75,.25,1.15), background-color .25s;
+}
+:is(button, a.action, a.outline)::before {
+  content: "";
+  position: absolute;
+  inset: -110% -35%;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(from 50deg, #9bc8a6, #d8fa82, #51836c, #9bc8a6);
+  opacity: 0;
+  transform: scale(.08) rotate(-65deg);
+  transition: transform .52s ease, opacity .3s ease;
+}
+:is(button:not(:disabled), a.action, a.outline):focus-visible::before {
+  opacity: .23;
+  transform: scale(1) rotate(10deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(button:not(:disabled), a.action, a.outline):hover {
+    border-radius: .65rem;
+    transform: translateY(-1px) rotate(-1.5deg);
+  }
+  :is(button:not(:disabled), a.action, a.outline):hover::before {
+    opacity: .23;
+    transform: scale(1) rotate(10deg);
+  }
+}
+@view-transition { navigation: auto }
+@keyframes diet-arrive { from { opacity: 0; transform: translateY(7px) } }
+@keyframes diet-depart { to { opacity: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  ::view-transition-old(root) { animation: diet-depart .12s ease-out both }
+  ::view-transition-new(root) { animation: diet-arrive .26s ease-out both }
+  dialog[open], #items > .row { animation: diet-arrive .23s ease-out both }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a.action, a.outline),
+  :is(button, a.action, a.outline, .sample, .meal-card, #meal-dialog)::before { transition: none }
+  :is(button:not(:disabled), a.action, a.outline):hover { transform: none }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important }
+}
+
+/* Translate separately from the transform used by the GSAP entrance. */
+.hero .action {
+  transition: translate .24s ease-out, border-radius .38s ease, transform .38s ease, background-color .25s;
+}
+nav a[href="#exemplo"] { position: relative; display: inline-block; text-decoration: none }
+nav a[href="#exemplo"]::before,
+nav a[href="#exemplo"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #9bc8a6, #d8fa82);
+  transform: scaleX(0);
+  transition: transform .4s ease-out;
+}
+nav a[href="#exemplo"]::before { top: -5px; transform-origin: left }
+nav a[href="#exemplo"]::after { bottom: -5px; transform-origin: right }
+nav a[href="#exemplo"]:focus-visible::before,
+nav a[href="#exemplo"]:focus-visible::after { transform: scaleX(1) }
+@media (hover: hover) and (pointer: fine) {
+  nav a[href="#exemplo"]:hover::before,
+  nav a[href="#exemplo"]:hover::after { transform: scaleX(1) }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero .action:hover { translate: -5px 0 }
+}
+@media (max-width: 420px) {
+  nav[aria-label="Principal"] { flex-wrap: wrap; justify-content: flex-end; column-gap: .65rem }
+  nav[aria-label="Principal"] a[href="#exemplo"] { display: inline-block }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .action, :is(.meal-card, .sample, #meal-dialog),
+  nav a[href="#exemplo"]::before, nav a[href="#exemplo"]::after { transition: none }
+}
